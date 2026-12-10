@@ -52,6 +52,7 @@ async def add_static_cache_headers(request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(self), microphone=(self)"
     if request.url.path.startswith("/static/vendor/"):
         response.headers["Cache-Control"] = "public, max-age=86400, immutable"
     elif request.url.path.startswith(("/static/", "/src/")):
