@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140" role="img" aria-label="iam to find it logo">
+  <!-- Vintage Magnifying Glass -->
+  <g stroke="#C5A048" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Ornate handle -->
+    <line x1="126" y1="68" x2="154" y2="96" stroke="#1B2A4A" stroke-width="9"/>
+    <line x1="126" y1="68" x2="154" y2="96" stroke="#C5A048" stroke-width="5"/>
+    <circle cx="156" cy="98" r="4" fill="#C5A048" stroke="#1B2A4A" stroke-width="2"/>
+    <!-- Outer navy bezel & inner gold lens ring -->
+    <circle cx="102" cy="46" r="32" fill="#F8F5EC" stroke="#1B2A4A" stroke-width="6"/>
+    <circle cx="102" cy="46" r="26" stroke="#C5A048" stroke-width="3"/>
+  </g>
+  <!-- Small Vintage Key inside the lens -->
+  <g fill="none" stroke="#1B2A4A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="91" cy="46" r="7" fill="#C5A048" stroke="#1B2A4A" stroke-width="2.4"/>
+    <circle cx="91" cy="46" r="2.3" fill="#F8F5EC" stroke="none"/>
+    <line x1="98" y1="46" x2="117" y2="46"/>
+    <line x1="111" y1="46" x2="111" y2="53"/>
+    <line x1="116" y1="46" x2="116" y2="51"/>
+  </g>
+  <!-- Exact Serif Text Below -->
+  <text x="110" y="124" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#1B2A4A" letter-spacing="0.5">iam to find it</text>
+</svg>
