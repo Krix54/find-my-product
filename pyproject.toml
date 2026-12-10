@@ -1,0 +1,13 @@
+[project]
+name = "findback"
+version = "1.0.0"
+description = "AI-powered Lost & Found platform with LangGraph multi-agent orchestration"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"

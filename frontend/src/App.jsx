@@ -96,6 +96,7 @@ function App() {
 
   return (
     <div>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <header className="topbar">
         <div className="topbar-main">
           <div className="brand">
@@ -113,11 +114,12 @@ function App() {
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? "✕ Close" : "☰ Menu"}
           </button>
 
-          <nav className={`nav-tabs ${mobileMenuOpen ? "open" : ""}`}>
+          <nav className={`nav-tabs ${mobileMenuOpen ? "open" : ""}`} aria-label="Primary Navigation">
             <button className={`nav-tab ${tab === "cases" ? "active" : ""}`} onClick={() => navigateTab("cases")}>
               Cases ({cases.length})
             </button>
@@ -171,7 +173,7 @@ function App() {
         </div>
       </header>
 
-      <main className="container">
+      <main id="main-content" className="container" tabIndex={-1}>
         <div className="hero-strip">
           <div>
             <div className="hero-pill">
