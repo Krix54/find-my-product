@@ -45,6 +45,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def add_static_cache_headers(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/static/vendor/"):
+        response.headers["Cache-Control"] = "public, max-age=86400, immutable"
+    elif request.url.path.startswith(("/static/", "/src/")):
+        response.headers["Cache-Control"] = "public, max-age=300"
+    return response
+
 app.include_router(reports_router)
 app.include_router(cases_router)
 app.include_router(notifications_router)
