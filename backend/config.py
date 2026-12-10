@@ -9,7 +9,14 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
-RUNTIME_DATA_DIR = Path("/tmp/findback_data") if IS_VERCEL else (BASE_DIR / "data")
+if IS_VERCEL:
+    RUNTIME_DATA_DIR = Path("/tmp/findback_data")
+else:
+    try:
+        RUNTIME_DATA_DIR = BASE_DIR / "data"
+        RUNTIME_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        RUNTIME_DATA_DIR = Path("/tmp/findback_data")
 RUNTIME_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 

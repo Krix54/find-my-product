@@ -22,11 +22,22 @@ from backend.db.seed import seed_sample_data
 from backend.db.session import SessionLocal, init_db
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
+_db_initialized = False
+
+
+def _ensure_db_ready() -> None:
+    global _db_initialized
+    if _db_initialized:
+        return
     init_db()
     with SessionLocal() as db:
         seed_sample_data(db)
+    _db_initialized = True
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _ensure_db_ready()
     yield
 
 
@@ -48,6 +59,7 @@ app.add_middleware(
 
 @app.middleware("http")
 async def add_static_cache_headers(request, call_next):
+    _ensure_db_ready()
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
