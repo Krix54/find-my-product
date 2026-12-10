@@ -15,7 +15,15 @@
   <script src="/static/vendor/babel.min.js"></script>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root" style="padding: 24px; font-family: Georgia, serif; color: #1B2A4A;">Loading FindBack...</div>
+  <script>
+    window.addEventListener("error", function (e) {
+      var root = document.getElementById("root");
+      if (root && root.innerText.indexOf("Loading FindBack") !== -1) {
+        root.innerHTML = "<div style='padding:20px;border:2px solid #7A2331;background:#F9E8EB;color:#7A2331;border-radius:10px;'><strong>UI Error:</strong> " + (e.message || "Failed to load scripts") + "</div>";
+      }
+    });
+  </script>
   <script src="/src/api.js"></script>
   <script type="text/babel" src="/src/components/LoginView.jsx"></script>
   <script type="text/babel" src="/src/components/ReportForm.jsx"></script>
