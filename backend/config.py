@@ -8,6 +8,9 @@ from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+RUNTIME_DATA_DIR = Path("/tmp/findback_data") if IS_VERCEL else (BASE_DIR / "data")
+RUNTIME_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @dataclass
@@ -15,11 +18,15 @@ class Settings:
     env: str = field(default_factory=lambda: os.getenv("FINDBACK_ENV", "development"))
     database_url: str = field(
         default_factory=lambda: os.getenv(
-            "DATABASE_URL", f"sqlite:///{(BASE_DIR / 'data' / 'findback.db').as_posix()}"
+            "DATABASE_URL", f"sqlite:///{(RUNTIME_DATA_DIR / 'findback.db').as_posix()}"
         )
     )
     storage_dir: Path = field(
-        default_factory=lambda: BASE_DIR / os.getenv("FINDBACK_STORAGE_DIR", "data/uploads")
+        default_factory=lambda: (
+            RUNTIME_DATA_DIR / "uploads"
+            if IS_VERCEL
+            else BASE_DIR / os.getenv("FINDBACK_STORAGE_DIR", "data/uploads")
+        )
     )
     llm_provider: str = field(default_factory=lambda: os.getenv("FINDBACK_LLM_PROVIDER", "local"))
     clip_provider: str = field(default_factory=lambda: os.getenv("FINDBACK_CLIP_PROVIDER", "local"))
@@ -50,4 +57,3 @@ class Settings:
 
 settings = Settings()
 settings.storage_dir.mkdir(parents=True, exist_ok=True)
-(BASE_DIR / "data").mkdir(parents=True, exist_ok=True)
